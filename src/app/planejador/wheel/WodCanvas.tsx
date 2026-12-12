@@ -7,11 +7,9 @@ import { useEffect, useRef, useState } from "react";
 import { WOD_SLICES, WodVoc } from "@/lib/wod-engine";
 
 const IMG = "https://static.tibia.com/images/community/wheelofdestiny/";
-const IMG_G = "https://static.tibia.com/images/global/common/skillwheel/";
 const FILES = {
   backdrop: IMG + "backdrop_skillwheel.png",
-  socketOff: IMG + "backdrop_skillwheel_largebonus_socketdisabled.png",
-  socketOn: IMG + "backdrop_skillwheel_largebonus_socketenabled.png",
+  largeBonus: IMG + "backdrop_skillwheel_largebonus.png",
   light: IMG + "backdrop_skillwheel_largebonus_light.png",
   Knight: IMG + "backdrop_skillwheel_front_knight.png",
   Druid: IMG + "backdrop_skillwheel_front_druid.png",
@@ -24,15 +22,8 @@ const FILES = {
   front3: IMG + "backdrop_skillwheel_largebonus_front3.png",
   large: IMG + "icons-skillwheel-largeperks.png",
   markerLarge: IMG + "marker_largeperk.png",
-  gems: IMG_G + "icons-gematelier-gemvariants.png",
-  sockets: IMG + "icons-skillwheel-sockets.png",
-  basicMods: IMG_G + "icons-skillwheel-basicmods.png",
-  supremeMods: IMG_G + "icons-skillwheel-suprememods.png",
-  markerSocket: IMG + "marker-skillwheelsocket.png",
   medium: IMG + "icons-skillwheel-mediumperks.png",
   small: IMG + "icons-skillwheel-smallperks.png",
-  vrBasic: IMG + "icon_skillwheel_vesselresonance_basic.png",
-  vrSupreme: IMG + "icon_skillwheel_vesselresonance_supreme.png",
 } as const;
 type Imgs = Record<keyof typeof FILES, HTMLImageElement>;
 
@@ -56,7 +47,8 @@ function loadImages(): Promise<Imgs> {
 }
 
 export type Q = "TL" | "TR" | "BL" | "BR";
-export type Pick = { kind: "slice"; id: string } | { kind: "vessel"; q: Q } | { kind: "socket"; q: Q } | null;
+// "vessel" é a revelation do canto da roda; "gem" é um dos oito vasos do Gem Atelier (fora da roda, desde o Winter Update 2026)
+export type Pick = { kind: "slice"; id: string } | { kind: "vessel"; q: Q } | { kind: "gem"; id: number } | null;
 
 const QS: Q[] = ["TL", "TR", "BL", "BR"];
 const P = 261;
@@ -66,26 +58,22 @@ const U = Math.PI / 180;
 const WEAK: Record<Q, string> = { TL: "#46b21c31", TR: "#ae143431", BL: "#198d4031", BR: "#841d9e31" };
 const STRONG: Record<Q, string> = { TL: "#94c4126b", TR: "#ef1a386b", BL: "#18cd8f6b", BR: "#e618da6b" };
 const HOVER = "#80808067";
-const VR_CATEGORY = 4;
 
 const inner = (r: number) => r * (TN + GAP) + 1;
 const outer = (r: number) => inner(r) + TN;
 
 /** Geometria dos vessels (a pedra grande em cada canto), igual ao planner oficial. */
-const VESSEL: Record<Q, { j: number; rot: number; flip: boolean; N: number; J: number; ee: number; ne: number }> = (() => {
+const VESSEL: Record<Q, { j: number; rot: number; flip: boolean; N: number; J: number }> = (() => {
   const base: Record<Q, [number, number]> = { TL: [180, 0], TR: [270, 90], BL: [90, 270], BR: [0, 180] };
   const out = {} as any;
   for (const q of QS) {
     const [j, rot] = base[q];
-    const oe = q === "TR" || q === "BL" ? 34 : 56;
     out[q] = {
       j,
       rot,
       flip: q === "TR" || q === "BL",
       N: Math.round(Math.cos((j + 45) * U) * 311) + P,
       J: Math.round(Math.sin((j + 45) * U) * 311) + P,
-      ee: Math.round(Math.cos((j + oe) * U) * 287) + P,
-      ne: Math.round(Math.sin((j + oe) * U) * 287) + P,
     };
   }
   return out;
@@ -106,10 +94,6 @@ export function hitTest(x: number, y: number): Pick {
     const v = VESSEL[q];
     if (Math.hypot(v.N - x, v.J - y) <= 25) return { kind: "vessel", q };
   }
-  for (const q of QS) {
-    const v = VESSEL[q];
-    if (Math.hypot(v.ee - x, v.ne - y) <= 17) return { kind: "socket", q };
-  }
   return null;
 }
 
@@ -125,14 +109,6 @@ export interface WodCorner {
   largePerkId: number;
   level: number;
   fillPercent: number;
-  vesselLevel: number;
-  hasGem: boolean;
-  gemQuality: number;
-  socketBezelImgId: number;
-  gemImgId: number;
-  keyBasicMod1: number;
-  keyBasicMod2: number;
-  keySupremeMod: number;
 }
 
 interface Props {
@@ -243,7 +219,6 @@ export default function WodCanvas({ voc, slices, corners, selected, onSelect, on
       // ícones das fatias (conviction em cima, dedication pequeno embaixo)
       const me = imgs.medium.height;
       const se = imgs.small.height;
-      const vrCount: Record<Q, number> = { TL: 0, TR: 0, BL: 0, BR: 0 };
       h.save();
       for (const s of WOD_SLICES) {
         const d = slices[s.id];
@@ -253,30 +228,7 @@ export default function WodCanvas({ voc, slices, corners, selected, onSelect, on
         rad += rad < outer(0) ? 2 : 0;
         const x = Math.round(Math.cos(ang) * rad + P - me / 2);
         const y = Math.round(Math.sin(ang) * rad + P - me / 2);
-        let gemIcon = false;
-        if (d.mediumPerkCategory === VR_CATEGORY && d.fillPercent === 1) {
-          const c = corners.find((k) => QS[k.id] === s.q);
-          if (c && c.hasGem && c.gemQuality >= vrCount[s.q]) {
-            gemIcon = true;
-            vrCount[s.q]++;
-            let key = c.keyBasicMod1;
-            let icons = imgs.basicMods;
-            let bezel = imgs.vrBasic;
-            let dy = 0;
-            if (vrCount[s.q] === 2) key = c.keyBasicMod2;
-            if (vrCount[s.q] === 3) {
-              key = c.keySupremeMod;
-              icons = imgs.supremeMods;
-              bezel = imgs.vrSupreme;
-              dy = -5;
-            }
-            const o = icons.height;
-            const b = bezel.height;
-            h.drawImage(bezel, 0, 0, b, b, x - 1, y - 1, b, b);
-            h.drawImage(icons, key * o, 0, o, o, x, y + dy, o, o);
-          }
-        }
-        if (!gemIcon) h.drawImage(imgs.medium, d.mediumPerkId * me, 0, me, me, x, y, me, me);
+        h.drawImage(imgs.medium, d.mediumPerkId * me, 0, me, me, x, y, me, me);
         h.drawImage(imgs.small, d.smallPerkId * se, 0, se, se, x - 3, y + 17, se, se);
       }
       h.restore();
@@ -287,7 +239,7 @@ export default function WodCanvas({ voc, slices, corners, selected, onSelect, on
         const v = VESSEL[q];
         const fill = f["V" + q] ?? c.fillPercent;
         const front = [imgs.front0, imgs.front1, imgs.front2, imgs.front3][Math.min(c.level, 3)];
-        const socket = c.vesselLevel > 0 ? imgs.socketOn : imgs.socketOff;
+        const socket = imgs.largeBonus;
 
         h.save();
         if (v.rot) rotate(v.rot);
@@ -318,15 +270,6 @@ export default function WodCanvas({ voc, slices, corners, selected, onSelect, on
           fillA(HOVER);
           h.restore();
         }
-        if (hover?.kind === "socket" && hover.q === q) {
-          h.save();
-          h.beginPath();
-          h.arc(v.ee, v.ne, 17, 0, 2 * Math.PI, false);
-          h.closePath();
-          fillA(HOVER);
-          h.restore();
-        }
-
         h.save();
         if (v.rot) rotate(v.rot);
         h.globalAlpha = 0.4;
@@ -343,18 +286,6 @@ export default function WodCanvas({ voc, slices, corners, selected, onSelect, on
         h.drawImage(imgs.large, c.largePerkId * l, 0, l, l, v.N - l / 2, v.J - l / 2, l, l);
 
         if (selected?.kind === "vessel" && selected.q === q) h.drawImage(imgs.markerLarge, Math.round(v.N - 25 + 1), Math.round(v.J - 25 + 1));
-
-        if (c.hasGem) {
-          const g = imgs.gems.height;
-          h.drawImage(imgs.gems, c.gemImgId * g, 0, g, g, v.ee - g / 2, v.ne - g / 2, g, g);
-        }
-        const b = imgs.sockets.height;
-        h.drawImage(imgs.sockets, c.socketBezelImgId * b, 0, b, b, v.ee - b / 2, v.ne - b / 2, b, b);
-
-        if (selected?.kind === "socket" && selected.q === q) {
-          const dy = q === "TL" || q === "TR" ? -2 : 0;
-          h.drawImage(imgs.markerSocket, Math.round(v.ee - 17 - 1), Math.round(v.ne - 17 + dy));
-        }
       }
 
       // contorno branco da fatia selecionada

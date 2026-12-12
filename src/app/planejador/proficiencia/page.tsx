@@ -55,8 +55,11 @@ export default async function ProficienciaPage({ searchParams }: { searchParams:
           <li>O progresso é do char e não passa para outro. Quem causou dano ganha progresso, como no bestiário; creature sem entrada no bestiário não conta.</li>
           <li>Os perks vão até o nível 7. Os dois níveis seguintes dão só maestria (título e conquista).</li>
           <li>Arma de outra vocação também acumula progresso, mas os perks só funcionam para a vocação da arma.</li>
+          <li>Desde o Winter Update 2026 o NPC Emael troca 20 catalisadores lesser ou 4 normais por 1 greater.</li>
+          <li>Desde 08/12/2026 os catalisadores não sofrem mais efeito de bônus de ganho: dão sempre o mesmo progresso.</li>
+          <li>Sequência de daily reward: cada dia seguido soma 1% de chance (até 7%) de ganhar o dobro de experiência de proficiência.</li>
         </ul>
-        <p className="muted text-[10px] mt-2">Fonte: TibiaWiki, Weapon Proficiency, consulta em 26/09/2026.</p>
+        <p className="muted text-[10px] mt-2">Fonte: TibiaWiki, Weapon Proficiency, consulta em 26/09/2026; notícias oficiais do tibia.com de 30/11 e 08/12/2026.</p>
       </Box>
     </div>
   );

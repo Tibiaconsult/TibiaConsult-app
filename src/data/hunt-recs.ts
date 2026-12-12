@@ -154,6 +154,10 @@ export const HUNT_RECS: Record<string, HuntRec> = {
     team: 500,
     style: { knight: "Físico", paladin: "Diamond Arrows, Ethereal", sorcerer: "Fogo", druid: "Forked Thorns + Forked Glacier", monk: "Físico" },
   },
+  // Winter Update 2026 (12/12/2026): o TibiaPal ainda não foi conferido para estas áreas; fica só a comparação do tibia.com.
+  "onyx-massif": { solo: {}, detail: "Sem level recomendado conferido ainda. O tibia.com diz que o Onyx Massif é um pouco mais fácil que a Bloodfire Gorge." },
+  "darkfire-gorge": { solo: {}, detail: "Sem level recomendado conferido ainda. O tibia.com diz que a Darkfire Gorge é um pouco mais difícil que a Bloodfire Gorge." },
+  "red-gullet": { solo: {}, detail: "Sem level recomendado conferido ainda. A área mais difícil das três do Onyx Massif; a dificuldade também depende do scorch level." },
   "bulltaur-lair": {
     solo: { knight: 800, paladin: 800, sorcerer: 800, druid: 600, monk: 800 },
     style: { knight: "Terra", paladin: "Diamond Arrows, Ethereal", sorcerer: "Death", druid: "Forked Thorns + Forked Glacier", monk: "Terra" },

@@ -4,7 +4,7 @@ const IMG = "https://static.tibia.com/images/community/wheelofdestiny/";
 const IMG_G = "https://static.tibia.com/images/global/common/skillwheel/";
 const SHEETS = {
   basic: { src: IMG_G + "icons-skillwheel-basicmods.png", h: 30, n: 49 },
-  supreme: { src: IMG_G + "icons-skillwheel-suprememods.png", h: 35, n: 94 },
+  supreme: { src: IMG_G + "icons-skillwheel-suprememods.png", h: 35, n: 114 },
   large: { src: IMG + "icons-skillwheel-largeperks.png", h: 34, n: 16 },
 };
 

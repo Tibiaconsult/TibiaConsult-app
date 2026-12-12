@@ -1,4 +1,5 @@
-// Textos do planner oficial da Wheel of Destiny (tibia.com, SkillwheelStringsJsonLibrary.json), copiados em 26/09/2026.
+// Textos do planner oficial da Wheel of Destiny (tibia.com, SkillwheelStringsJsonLibrary.json), copiados em 26/09/2026
+// e atualizados em 12/12/2026 para o Winter Update 2026 (Gem Vessel, Revelation Mastery na roda e os novos mods supremos).
 // Os números de cada fatia vêm do motor oficial (skillgrid.js), carregado em tempo real do static.tibia.com.
 
 /** Dedication perks: [nome, formato] */
@@ -49,18 +50,16 @@ export const WOD_MEDIUM: Record<number, [string, string, string, string, string]
   34: ["Magic Skill Boost", "PlusInteger", "", "", ""],
   35: ["Runic Mastery", "NoEffectDisplay", "", "", "If you use a rune, you have a 25% chance of increasing your magic level by 10%, or by 20% if you use a rune that can be created by your vocation."],
   36: ["Augmented Death Echo", "RomanNumerals", "-2s Cooldown", "+12% Base Damage", ""],
-  37: ["Vessel Resonance Top Left", "RomanNumerals", "", "", "Each level of Vessel Resonance unlocks equivalent Gem Mods in its domain. If the Vessel Resonance matches the gem quality, a damage and healing bonus is granted."],
-  38: ["Vessel Resonance Top Right", "RomanNumerals", "", "", "Each level of Vessel Resonance unlocks equivalent Gem Mods in its domain. If the Vessel Resonance matches the gem quality, a damage and healing bonus is granted."],
-  39: ["Vessel Resonance Bottom Left", "RomanNumerals", "", "", "Each level of Vessel Resonance unlocks equivalent Gem Mods in its domain. If the Vessel Resonance matches the gem quality, a damage and healing bonus is granted."],
-  40: ["Vessel Resonance Bottom Right", "RomanNumerals", "", "", "Each level of Vessel Resonance unlocks equivalent Gem Mods in its domain. If the Vessel Resonance matches the gem quality, a damage and healing bonus is granted."],
-  41: ["Sanctuary", "NoEffectDisplay", "", "", "Your damage and healing with attacks, spells and runes is increased by 10% when hitting adjacent targets. Additionaly consuming Harmony creates a field lasting 5 seconds, increasing your damage and healing done by 2% for each Harmony consumed."],
-  42: ["Guiding Presence", "NoEffectDisplay", "", "", "Gain an aura that shares your mantra with members of your group and increases your passive party bonuses by 33%."],
-  43: ["Fist Fighting Skill Boost", "PlusInteger", "", "", ""],
-  44: ["Augmented Thousand Fist Blows", "RomanNumerals", "Adds 40% critical extra damage for this spell.", "-4s Cooldown", ""],
-  45: ["Augmented Mass Spirit Mend", "RomanNumerals", "+8% Base Healing", "-4s Cooldown", ""],
-  46: ["Augmented Mystic Repulse", "RomanNumerals", "-4s Cooldown", "+60% Base Damage", ""],
-  47: ["Augmented Chained Penance", "RomanNumerals", "Jumps to +1 additional target", "+18% Base Damage", ""],
-  48: ["Augmented Flurry of Blows", "RomanNumerals", "Range increased by 1", "+15% Base Damage", ""],
+  37: ["Gem Vessel", "PlusInteger", "", "", "Each node grants +1 Damage / Healing and unlocks a vessel in the Gem Atelier."],
+  38: ["Sanctuary", "NoEffectDisplay", "", "", "Your damage and healing with attacks, spells and runes is increased by 10% when hitting adjacent targets. Additionaly consuming Harmony creates a field lasting 5 seconds, increasing your damage and healing done by 2% for each Harmony consumed."],
+  39: ["Guiding Presence", "NoEffectDisplay", "", "", "Gain an aura that shares your mantra with members of your group and increases your passive party bonuses by 33%."],
+  40: ["Fist Fighting Skill Boost", "PlusInteger", "", "", ""],
+  41: ["Augmented Thousand Fist Blows", "RomanNumerals", "Adds 40% critical extra damage for this spell.", "-4s Cooldown", ""],
+  42: ["Augmented Mass Spirit Mend", "RomanNumerals", "+8% Base Healing", "-4s Cooldown", ""],
+  43: ["Augmented Mystic Repulse", "RomanNumerals", "-4s Cooldown", "+60% Base Damage", ""],
+  44: ["Augmented Chained Penance", "RomanNumerals", "Jumps to +1 additional target", "+18% Base Damage", ""],
+  45: ["Augmented Flurry of Blows", "RomanNumerals", "Range increased by 1", "+15% Base Damage", ""],
+  46: ["Revelation Mastery", "PlusInteger", "", "", "Gain additional promotion points towards unlocking the related Revelation perk"],
 };
 
 /** Revelation perks: [nome, resumo, descrição dos estágios] */
@@ -100,36 +99,49 @@ export const WOD_BASIC: Record<number, [string, string]> = {
   12: ["Capacity", "PlusInteger"],
 };
 
-type SupKind = "dmg" | "crit" | "heal" | "cd" | "rm" | "dodge" | "critg" | "ll" | "ml";
-/** Mods supremos: [nome, tipo, valor no grau I]. Graus II a IV: ×1,1, ×1,2 e ×1,5 (cooldown fixo, com momentum). */
+type SupKind = "dmg" | "crit" | "heal" | "cd" | "rm" | "dodge" | "critg" | "ll" | "ml" | "chain";
+/** Mods supremos: [nome, tipo, valor no grau I]. Graus II a IV: ×1,1, ×1,2 e ×1,5 (cooldown fixo, com momentum).
+ *  Tabela do planner oficial depois do Winter Update 2026 (114 mods, SkillwheelStringsJsonLibrary.json, 12/12/2026). */
 const SUP: [string, SupKind, number][] = [
   ["Dodge", "dodge", 0.28], ["Critical Extra Damage", "critg", 2], ["Life Leech", "ll", 2], ["Mana Leech", "ml", 0.8],
   ["Augmented Ultimate Healing", "heal", 5], ["Gift of Life", "rm", 150], ["Augmented Avatar of Steel", "cd", 900],
   ["Augmented Executioner's Throw", "cd", 2], ["Augmented Executioner's Throw", "dmg", 6], ["Augmented Executioner's Throw", "crit", 12],
-  ["Augmented Fierce Berserk", "dmg", 5], ["Augmented Fierce Berserk", "crit", 8], ["Augmented Berserk", "dmg", 5], ["Augmented Berserk", "crit", 12],
-  ["Augmented Front Sweep", "dmg", 8], ["Augmented Front Sweep", "crit", 12], ["Augmented Groundshaker", "dmg", 6.5], ["Augmented Groundshaker", "crit", 12],
-  ["Augmented Annihilation", "dmg", 12], ["Augmented Annihilation", "crit", 15], ["Augmented Fair Wound Cleansing", "heal", 10],
+  ["Augmented Fierce Berserk", "dmg", 5], ["Augmented Fierce Berserk", "crit", 10], ["Augmented Berserk", "dmg", 5], ["Augmented Berserk", "crit", 12],
+  ["Augmented Front Sweep", "dmg", 7], ["Augmented Front Sweep", "crit", 14], ["Augmented Groundshaker", "dmg", 8], ["Augmented Groundshaker", "crit", 16],
+  ["Augmented Annihilation", "dmg", 12], ["Augmented Annihilation", "crit", 24], ["Augmented Fair Wound Cleansing", "heal", 10],
   ["Avatar of Steel", "rm", 150], ["Executioner's Throw", "rm", 150], ["Combat Mastery", "rm", 150],
-  ["Augmented Avatar of Light", "cd", 900], ["Augmented Divine Dazzle", "cd", 4], ["Augmented Divine Grenade", "dmg", 6], ["Augmented Divine Grenade", "crit", 12],
-  ["Augmented Divine Caldera", "dmg", 5], ["Augmented Divine Caldera", "crit", 8], ["Augmented Divine Missile", "dmg", 8], ["Augmented Divine Missile", "crit", 12],
-  ["Augmented Ethereal Spear", "dmg", 10], ["Augmented Ethereal Spear", "crit", 15], ["Augmented Strong Ethereal Spear", "dmg", 8], ["Augmented Strong Ethereal Spear", "crit", 12],
+  ["Augmented Avatar of Light", "cd", 900], ["Augmented Divine Dazzle", "chain", 0], ["Augmented Divine Grenade", "dmg", 6], ["Augmented Divine Grenade", "crit", 12],
+  ["Augmented Divine Caldera", "dmg", 5], ["Augmented Divine Caldera", "crit", 10], ["Augmented Divine Missile", "dmg", 8], ["Augmented Divine Missile", "crit", 16],
+  ["Augmented Ethereal Spear", "dmg", 10], ["Augmented Ethereal Spear", "crit", 20], ["Augmented Strong Ethereal Spear", "dmg", 8], ["Augmented Strong Ethereal Spear", "crit", 12],
   ["Augmented Divine Empowerment", "cd", 6], ["Augmented Divine Grenade", "cd", 2], ["Augmented Salvation", "heal", 6],
   ["Avatar of Light", "rm", 150], ["Divine Grenade", "rm", 150], ["Divine Empowerment", "rm", 150],
-  ["Augmented Avatar of Storm", "cd", 900], ["Augmented Energy Wave", "cd", 1], ["Augmented Great Death Beam", "dmg", 10], ["Augmented Great Death Beam", "crit", 15],
-  ["Augmented Hell's Core", "dmg", 8], ["Augmented Hell's Core", "crit", 12], ["Augmented Energy Wave", "dmg", 5], ["Augmented Energy Wave", "crit", 12],
-  ["Augmented Great Fire Wave", "dmg", 5], ["Augmented Great Fire Wave", "crit", 8], ["Augmented Rage of the Skies", "dmg", 8], ["Augmented Rage of the Skies", "crit", 12],
-  ["Augmented Great Energy Beam", "dmg", 10], ["Augmented Great Energy Beam", "crit", 15],
+  ["Augmented Avatar of Storm", "cd", 900], ["Augmented Energy Wave", "cd", 1], ["Augmented Great Death Beam", "dmg", 6], ["Augmented Great Death Beam", "crit", 12],
+  ["Augmented Hell's Core", "dmg", 6], ["Augmented Hell's Core", "crit", 12], ["Augmented Energy Wave", "dmg", 5], ["Augmented Energy Wave", "crit", 12],
+  ["Augmented Great Fire Wave", "dmg", 5], ["Augmented Great Fire Wave", "crit", 10], ["Augmented Rage of the Skies", "dmg", 8], ["Augmented Rage of the Skies", "crit", 12],
+  ["Augmented Great Energy Beam", "dmg", 6], ["Augmented Great Energy Beam", "crit", 12],
   ["Avatar of Storm", "rm", 150], ["Beam Mastery", "rm", 150], ["Lord of Destruction", "rm", 150],
-  ["Augmented Avatar of Nature", "cd", 900], ["Augmented Nature's Embrace", "cd", 10], ["Augmented Terra Burst", "dmg", 7], ["Augmented Terra Burst", "crit", 12],
-  ["Augmented Ice Burst", "dmg", 7], ["Augmented Ice Burst", "crit", 12], ["Augmented Eternal Winter", "dmg", 8], ["Augmented Eternal Winter", "crit", 12],
+  ["Augmented Avatar of Nature", "cd", 900], ["Augmented Nature's Embrace", "cd", 10], ["Augmented Terra Burst", "dmg", 7], ["Augmented Terra Burst", "crit", 14],
+  ["Augmented Ice Burst", "dmg", 7], ["Augmented Ice Burst", "crit", 14], ["Augmented Eternal Winter", "dmg", 8], ["Augmented Eternal Winter", "crit", 12],
   ["Augmented Terra Wave", "dmg", 5], ["Augmented Terra Wave", "crit", 12], ["Augmented Strong Ice Wave", "dmg", 8], ["Augmented Strong Ice Wave", "crit", 15],
   ["Augmented Heal Friend", "heal", 5], ["Augmented Mass Healing", "heal", 5],
   ["Avatar of Nature", "rm", 150], ["Blessing of the Grove", "rm", 150], ["Twin Bursts", "rm", 150],
-  ["Augmented Avatar of Balance", "cd", 900], ["Augmented Spirit Mend", "heal", 6], ["Augmented Spiritual Outburst", "dmg", 5], ["Augmented Spiritual Outburst", "crit", 8],
-  ["Augmented Forceful Uppercut", "dmg", 10], ["Augmented Forceful Uppercut", "crit", 8], ["Augmented Flurry of Blows", "dmg", 6.5], ["Augmented Flurry of Blows", "crit", 8],
-  ["Augmented Greater Flurry of Blows", "dmg", 5], ["Augmented Greater Flurry of Blows", "crit", 8], ["Augmented Sweeping Takedown", "dmg", 5], ["Augmented Sweeping Takedown", "crit", 8],
+  ["Augmented Avatar of Balance", "cd", 900], ["Augmented Spirit Mend", "heal", 6], ["Augmented Spiritual Outburst", "dmg", 5], ["Augmented Spiritual Outburst", "crit", 10],
+  ["Augmented Forceful Uppercut", "dmg", 10], ["Augmented Forceful Uppercut", "crit", 20], ["Augmented Flurry of Blows", "dmg", 7], ["Augmented Flurry of Blows", "crit", 14],
+  ["Augmented Greater Flurry of Blows", "dmg", 5], ["Augmented Greater Flurry of Blows", "crit", 10], ["Augmented Sweeping Takedown", "dmg", 5], ["Augmented Sweeping Takedown", "crit", 10],
   ["Augmented Focus Serenity", "cd", 150], ["Augmented Focus Harmony", "cd", 30], ["Augmented Mass Spirit Mend", "heal", 5],
   ["Avatar of Balance", "rm", 150], ["Spiritual Outburst", "rm", 150], ["Ascetic", "rm", 150],
+  // novos no Winter Update 2026 (dois feitiços por vocação; os "chain" aumentam alvos e alcance de magias em cadeia)
+  ["Augmented Shield Slam", "dmg", 10], ["Augmented Shield Slam", "crit", 15], ["Augmented Intense Wound Cleansing", "heal", 20], ["Augmented Chivalrous Challenge", "chain", 0],
+  ["Augmented Divine Barrage", "dmg", 8], ["Augmented Divine Barrage", "crit", 15], ["Augmented Ethereal Barrage", "dmg", 5], ["Augmented Ethereal Barrage", "crit", 10],
+  ["Augmented Death Echo", "dmg", 5], ["Augmented Death Echo", "crit", 10], ["Augmented Lightning", "dmg", 10], ["Augmented Lightning", "chain", 0],
+  ["Augmented Forked Glacier", "dmg", 6], ["Augmented Forked Glacier", "crit", 12], ["Augmented Forked Thorns", "dmg", 6], ["Augmented Forked Thorns", "crit", 12],
+  ["Augmented Chained Penance", "dmg", 5], ["Augmented Chained Penance", "crit", 12], ["Augmented Thousand Fist Blows", "dmg", 5], ["Augmented Thousand Fist Blows", "crit", 12],
+];
+const CHAIN = [
+  "Jumps to +1 additional target",
+  "Range increased by 1, Jumps to +1 additional target",
+  "Range increased by 2, Jumps to +1 additional target",
+  "Range increased by 2, Jumps to +2 additional targets",
 ];
 
 const GRADE = [1, 1.1, 1.2, 1.5];
@@ -148,8 +160,7 @@ export function supremeEffect(id: number, grade = 0): string {
   const s = SUP[id];
   if (!s) return "";
   const [, kind, base] = s;
-  // o planner oficial arredonda o Flurry of Blows para 7,2 e 7,9
-  const v = id === 82 ? [6.5, 7.2, 7.9, 9.75][grade] : base * GRADE[grade];
+  const v = base * GRADE[grade];
   switch (kind) {
     case "dmg":
       return `+${num(v)}% Base Damage`;
@@ -169,6 +180,8 @@ export function supremeEffect(id: number, grade = 0): string {
       return `+${num(v)}% Life Leech`;
     case "ml":
       return `+${num(v)}% Mana Leech`;
+    case "chain":
+      return CHAIN[grade];
   }
 }
 
@@ -208,6 +221,12 @@ export function formatGem(format: string, n: number): string {
   return String(n);
 }
 
+/** Nome do Conviction perk; o "Revelation Mastery" leva o nome da revelation do domínio. */
+export function mediumName(id: number, largePerkId?: number): string {
+  const n = WOD_MEDIUM[id]?.[0] ?? `Perk ${id}`;
+  return id === 46 && largePerkId !== undefined && WOD_LARGE[largePerkId] ? `${n} ${WOD_LARGE[largePerkId][0]}` : n;
+}
+
 export function shortName(name: string): string {
-  return name.replace(/^Augmented /, "Aug. ").replace(/^Vessel Resonance /, "VR ");
+  return name.replace(/^Augmented /, "Aug. ");
 }

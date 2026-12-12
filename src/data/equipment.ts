@@ -1,4 +1,4 @@
-// Equipamento do sorcerer por slot. Fonte: TibiaWiki, 26/09/2026. Só itens com magic level que sorcerer usa.
+// Equipamento do sorcerer por slot. Fonte: TibiaWiki, 26/09/2026 (itens do Winter Update 2026 em 12/12/2026). Só itens com magic level que sorcerer usa.
 
 export interface Item {
   name: string;
@@ -74,9 +74,10 @@ export const SLOTS: Slot[] = [
     id: "legs",
     name: "Pernas",
     forgePerk: "Transcendence (avatar por alguns segundos)",
-    advice: "Soulshanks. Em hunt de beam com Beam Mastery, a Stoic Iks Faulds (+7% base nos dois great beams) compete.",
+    advice: "Corrupted Moonsilver Flamestrider a partir do 700 (ML +4 e +8% crit extra no Death Echo). Antes disso, Soulshanks. Em hunt de beam com Beam Mastery, a Stoic Iks Faulds (+7% base nos dois great beams) compete.",
     items: [
-      { name: "Soulshanks", level: 400, arm: 10, ml: "+3", protection: "death +10%", cls: 4, source: "Bag You Desire (Soul War)", best: true },
+      { name: "Corrupted Moonsilver Flamestrider", level: 700, arm: 12, ml: "+4", extras: "augment Death Echo +8% crit extra", protection: "ice +9%, holy +4%", cls: 4, source: "Onyx Massif (Winter Update 2026)", best: true },
+      { name: "Soulshanks", level: 400, arm: 10, ml: "+3", protection: "death +10%", cls: 4, source: "Bag You Desire (Soul War)" },
       { name: "Stoic Iks Faulds", level: 250, arm: 8, ml: "+2", extras: "augment Great Energy Beam +7% base e Great Death Beam +7% base", protection: "fire +6%", cls: 4, source: "Mitmah Vanguard (Iksupan)" },
       { name: "Dawnfire Pantaloons", level: 300, arm: 8, ml: "+2", protection: "physical +3%", cls: 4, source: "Timira" },
       { name: "Gnome Legs", level: 200, arm: 9, ml: "+2", protection: "energy +7%, ice -2%", cls: 3 },
@@ -110,6 +111,7 @@ export const SLOTS: Slot[] = [
       { name: "Umbral Master Spellbook", level: 250, ml: "+4", extras: "def 32", protection: "+5% nos 4 elementos", source: "Gaz'haragoth" },
       { name: "Lion Spellbook", level: 220, ml: "+4", extras: "def 32", protection: "physical +3%, ice +7%", source: "Drume" },
       { name: "Cocoa Grimoire", level: 200, ml: "+3", extras: "fire ML +1, Magic Shield +150 e 3%, def 31", protection: "physical +2%, energy +5%", source: "Sugar Daddy" },
+      { name: "Arcane Ratbook", level: 150, ml: "+3", extras: "death ML +1, augment Death Echo +5% crit extra, def 30", protection: "physical +2%" },
     ],
   },
   {

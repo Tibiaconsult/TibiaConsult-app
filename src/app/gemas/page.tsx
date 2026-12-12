@@ -63,7 +63,7 @@ export default async function GemasPage({ searchParams }: { searchParams: Promis
                 </div>
                 <div>{t.mods}</div>
                 <div>
-                  Casa com <b>{t.vr}</b>
+                  Vai em <b>{t.vr}</b>
                 </div>
                 <div className="muted">Cai de {t.drop}. Revelar: {t.reveal}.</div>
               </div>
@@ -166,11 +166,14 @@ export default async function GemasPage({ searchParams }: { searchParams: Promis
           </div>
         </div>
         <div className="mt-3 text-[12px] border-t border-[#d9c39a] pt-2">
-          <b>Como montar:</b> a Greater vai no domínio em que o Vessel Resonance chega ao III (normalmente o da revelation que você mais usa), com
+          <b>Como montar:</b> são oito vasos (dois lesser, dois regular e quatro greater) e a gema entra em qualquer vaso da mesma qualidade. Nas greaters,
           {recs.basic.some((r) => r.label === "Mana") ? " Mana ou Hit Points" : " Hit Points"} no encaixe 1, a resistência da hunt no encaixe 2 e
-          um dos supremos acima. Lesser e regular nos outros domínios, com Mitigation ou Hit Points e resistência.
+          um dos supremos acima. Nas lesser e regular, Mitigation ou Hit Points e resistência.
         </div>
-        <p className="muted text-[10px] mt-2">Mods recomendados pelo TibiaPal (tibiapal.com/wheels), ligados aos mods do planner oficial. Consulta em 26/09/2026.</p>
+        <p className="muted text-[10px] mt-2">
+          Mods recomendados pelo TibiaPal (tibiapal.com/wheels), ligados aos mods do planner oficial. Consulta em 26/09/2026, antes do Winter Update 2026: os supremos novos
+          (dois por vocação) ainda não entraram nessas recomendações.
+        </p>
       </Box>
 
       <Box title={`Domínios de ${label}`}>

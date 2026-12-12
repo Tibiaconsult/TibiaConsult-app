@@ -1,5 +1,6 @@
 // Planejador de efeitos da Wheel of Destiny do sorcerer (só o que mexe em dano e cooldown).
-// Fontes: TibiaWiki (Wheel of Destiny, Revelation Perks, Conviction Perks, Supreme Mod) e planner oficial, 26/09/2026.
+// Fontes: TibiaWiki (Wheel of Destiny, Revelation Perks, Conviction Perks, Supreme Mod) e planner oficial, 26/09/2026;
+// valores dos mods supremos atualizados pelo planner oficial depois do Winter Update 2026 (12/12/2026).
 
 export const DOMAINS = [
   { id: "tl", name: "Superior esquerdo", revelation: "Gift of Life" },
@@ -24,18 +25,21 @@ export const SUPREME_OPTIONS = [
   { id: "rm-tr", label: "Revelation Mastery: Beam Mastery", values: [150, 165, 180, 225] },
   { id: "rm-bl", label: "Revelation Mastery: Lord of Destruction", values: [150, 165, 180, 225] },
   { id: "rm-br", label: "Revelation Mastery: Avatar of Storm", values: [150, 165, 180, 225] },
-  { id: "base-great-energy-beam", label: "Great Energy Beam: base", values: [10, 11, 12, 15] },
-  { id: "base-great-death-beam", label: "Great Death Beam: base", values: [10, 11, 12, 15] },
+  { id: "base-great-energy-beam", label: "Great Energy Beam: base", values: [6, 6.6, 7.2, 9] },
+  { id: "base-great-death-beam", label: "Great Death Beam: base", values: [6, 6.6, 7.2, 9] },
   { id: "base-energy-wave", label: "Energy Wave: base", values: [5, 5.5, 6, 7.5] },
   { id: "base-great-fire-wave", label: "Great Fire Wave: base", values: [5, 5.5, 6, 7.5] },
-  { id: "base-hells-core", label: "Hell's Core: base", values: [8, 8.8, 9.6, 12] },
+  { id: "base-hells-core", label: "Hell's Core: base", values: [6, 6.6, 7.2, 9] },
   { id: "base-rage-of-the-skies", label: "Rage of the Skies: base", values: [8, 8.8, 9.6, 12] },
-  { id: "crit-great-energy-beam", label: "Great Energy Beam: crit extra", values: [15, 16.5, 18, 22.5] },
-  { id: "crit-great-death-beam", label: "Great Death Beam: crit extra", values: [15, 16.5, 18, 22.5] },
+  { id: "crit-great-energy-beam", label: "Great Energy Beam: crit extra", values: [12, 13.2, 14.4, 18] },
+  { id: "crit-great-death-beam", label: "Great Death Beam: crit extra", values: [12, 13.2, 14.4, 18] },
   { id: "crit-energy-wave", label: "Energy Wave: crit extra", values: [12, 13.2, 14.4, 18] },
-  { id: "crit-great-fire-wave", label: "Great Fire Wave: crit extra", values: [8, 8.8, 9.6, 12] },
+  { id: "crit-great-fire-wave", label: "Great Fire Wave: crit extra", values: [10, 11, 12, 15] },
   { id: "crit-hells-core", label: "Hell's Core: crit extra", values: [12, 13.2, 14.4, 18] },
   { id: "crit-rage-of-the-skies", label: "Rage of the Skies: crit extra", values: [12, 13.2, 14.4, 18] },
+  { id: "base-death-echo", label: "Death Echo: base", values: [5, 5.5, 6, 7.5] },
+  { id: "crit-death-echo", label: "Death Echo: crit extra", values: [10, 11, 12, 15] },
+  { id: "base-lightning", label: "Lightning: base", values: [10, 11, 12, 15] },
   { id: "cd-energy-wave", label: "Energy Wave: −1 s de cooldown", values: [1, 1, 1, 1] },
   { id: "cd-avatar", label: "Avatar of Storm: −900 s", values: [900, 900, 900, 900] },
   { id: "general-crit", label: "Geral: crit extra", values: [2, 2.2, 2.4, 3] },
@@ -48,6 +52,8 @@ export interface WheelConfig {
   augments: Record<AugmentId, 0 | 1 | 2>;
   focusMastery: boolean;
   gems: { supreme: string; grade: 1 | 2 | 3 | 4 }[];
+  /** perks Gem Vessel cheios (cada um dá +1 de dano e cura), desde o Winter Update 2026 */
+  vesselPerks?: number;
 }
 
 export function defaultWheel(level = 896): WheelConfig {
@@ -95,7 +101,7 @@ export function wheelEffects(w: WheelConfig): WheelEffects {
   const st = stages(w);
   const flat = [0, 4, 9, 20];
   const e: WheelEffects = {
-    flatBonus: flat[st.tl] + flat[st.tr] + flat[st.bl] + flat[st.br],
+    flatBonus: flat[st.tl] + flat[st.tr] + flat[st.bl] + flat[st.br] + (w.vesselPerks ?? 0),
     lordOfDestruction: st.bl,
     beamMastery: st.tr,
     avatar: st.br,

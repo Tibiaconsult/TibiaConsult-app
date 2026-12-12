@@ -1,5 +1,7 @@
 // Equipamento de level 250+ por vocação. Lista de itens: TibiaPal, Vocation Equipment Reference (tibiapal.com/equipment).
 // Atributos, proteções, ataque e slots de imbuement: TibiaWiki (infobox de cada item). Consulta em 26/09/2026.
+// Itens do Winter Update 2026 (Corrupted Moonsilver, Ratbooks e Rat Quivers): TibiaWiki, consulta em 12/12/2026; holy +4%
+// das peças Corrupted Moonsilver já com o ajuste de 08/12/2026.
 
 export interface EquipRow {
   name: string;
@@ -697,6 +699,44 @@ export const VOC_EQUIPMENT: Record<string, EquipRow[]> = {
    "bonus": "ML +4, gelo ML +1, terra ML +1",
    "resist": "death +7%",
    "imb": 2,
+   "hands": ""
+  },
+  {
+   "res": {
+    "earth": 9,
+    "holy": 4
+   },
+   "sk": {
+    "magic level": 4
+   },
+   "arm": 12,
+   "name": "Corrupted Moonsilver Ashstrider",
+   "level": 700,
+   "slot": "Pernas",
+   "kind": "",
+   "stats": "arm 12",
+   "bonus": "ML +4, augment Forked Glacier +8% crit extra",
+   "resist": "terra +9%, holy +4%",
+   "imb": 0,
+   "hands": ""
+  },
+  {
+   "res": {
+    "physical": 2
+   },
+   "sk": {
+    "magic level": 3,
+    "earth magic level": 1
+   },
+   "arm": 0,
+   "name": "Verdant Ratbook",
+   "level": 150,
+   "slot": "Spellbook",
+   "kind": "",
+   "stats": "def 30",
+   "bonus": "ML +3, terra ML +1, augment Forked Thorns +5% crit extra",
+   "resist": "físico +2%",
+   "imb": 1,
    "hands": ""
   }
  ],
@@ -2288,6 +2328,29 @@ export const VOC_EQUIPMENT: Record<string, EquipRow[]> = {
    "resist": "",
    "imb": 3,
    "hands": "Duas"
+  },
+  {
+   "res": {
+    "physical": 7,
+    "energy": 5,
+    "holy": 4
+   },
+   "sk": {
+    "speed": 20,
+    "sword fighting": 2,
+    "axe fighting": 2,
+    "club fighting": 2
+   },
+   "arm": 5,
+   "name": "Corrupted Moonsilver Sabatons",
+   "level": 700,
+   "slot": "Botas",
+   "kind": "",
+   "stats": "arm 5",
+   "bonus": "speed +20, sword fighting +2, axe fighting +2, club fighting +2, augment Groundshaker +12% crit extra",
+   "resist": "físico +7%, energia +5%, holy +4%",
+   "imb": 1,
+   "hands": ""
   }
  ],
  "paladin": [
@@ -3141,6 +3204,68 @@ export const VOC_EQUIPMENT: Record<string, EquipRow[]> = {
    "resist": "fogo +6%",
    "imb": 3,
    "hands": "Duas"
+  },
+  {
+   "res": {
+    "physical": 5,
+    "holy": 4
+   },
+   "sk": {
+    "distance fighting": 2,
+    "speed": 20
+   },
+   "arm": 4,
+   "name": "Corrupted Moonsilver Scorchsteps",
+   "level": 700,
+   "slot": "Botas",
+   "kind": "",
+   "stats": "arm 4",
+   "bonus": "distance fighting +2, speed +20, augment Ethereal Barrage +8% crit extra",
+   "resist": "físico +5%, holy +4%",
+   "imb": 1,
+   "hands": ""
+  },
+  {
+   "res": {},
+   "sk": {},
+   "arm": 0,
+   "name": "Dusk Rat Quiver",
+   "level": 150,
+   "slot": "Aljava",
+   "kind": "",
+   "stats": "",
+   "bonus": "Ethereal Spear +12% dano base",
+   "resist": "",
+   "imb": 0,
+   "hands": ""
+  },
+  {
+   "res": {},
+   "sk": {},
+   "arm": 0,
+   "name": "Pearl Rat Quiver",
+   "level": 150,
+   "slot": "Aljava",
+   "kind": "",
+   "stats": "",
+   "bonus": "Ethereal Spear +20% dano base",
+   "resist": "",
+   "imb": 0,
+   "hands": ""
+  },
+  {
+   "res": {},
+   "sk": {},
+   "arm": 0,
+   "name": "Verdant Rat Quiver",
+   "level": 150,
+   "slot": "Aljava",
+   "kind": "",
+   "stats": "",
+   "bonus": "Ethereal Spear +8% dano base",
+   "resist": "",
+   "imb": 0,
+   "hands": ""
   }
  ],
  "monk": [
@@ -3695,6 +3820,26 @@ export const VOC_EQUIPMENT: Record<string, EquipRow[]> = {
    "resist": "",
    "imb": 3,
    "hands": "Duas"
+  },
+  {
+   "res": {
+    "physical": 4,
+    "holy": 4
+   },
+   "sk": {
+    "fist fighting": 4,
+    "speed": 20
+   },
+   "arm": 3,
+   "name": "Corrupted Moonsilver Footwraps",
+   "level": 700,
+   "slot": "Botas",
+   "kind": "",
+   "stats": "arm 3",
+   "bonus": "fist fighting +4, speed +20, augment Thousand Fist Blows +12% crit extra",
+   "resist": "físico +4%, holy +4%",
+   "imb": 1,
+   "hands": ""
   }
  ],
  "sorcerer": [
@@ -4376,6 +4521,44 @@ export const VOC_EQUIPMENT: Record<string, EquipRow[]> = {
    "bonus": "ML +4, fogo ML +1, energia ML +1",
    "resist": "terra +7%",
    "imb": 2,
+   "hands": ""
+  },
+  {
+   "res": {
+    "ice": 9,
+    "holy": 4
+   },
+   "sk": {
+    "magic level": 4
+   },
+   "arm": 12,
+   "name": "Corrupted Moonsilver Flamestrider",
+   "level": 700,
+   "slot": "Pernas",
+   "kind": "",
+   "stats": "arm 12",
+   "bonus": "ML +4, augment Death Echo +8% crit extra",
+   "resist": "gelo +9%, holy +4%",
+   "imb": 0,
+   "hands": ""
+  },
+  {
+   "res": {
+    "physical": 2
+   },
+   "sk": {
+    "magic level": 3,
+    "death magic level": 1
+   },
+   "arm": 0,
+   "name": "Arcane Ratbook",
+   "level": 150,
+   "slot": "Spellbook",
+   "kind": "",
+   "stats": "def 30",
+   "bonus": "ML +3, death ML +1, augment Death Echo +5% crit extra",
+   "resist": "físico +2%",
+   "imb": 1,
    "hands": ""
   }
  ]

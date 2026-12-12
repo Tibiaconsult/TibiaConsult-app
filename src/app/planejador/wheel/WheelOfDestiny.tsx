@@ -7,7 +7,7 @@ import NumberInput from "@/components/NumberInput";
 import SaveToChar from "@/components/SaveToChar";
 import { ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CODE_PREFIX, QUARTER_COLOR, QUARTERS, VOC_NAMES, WodVoc, loadWodEngine, plain } from "@/lib/wod-engine";
-import { WOD_BASIC, WOD_LARGE, WOD_MEDIUM, WOD_SMALL, formatGem, formatPerk, shortName, supremeEffect, supremeName } from "@/data/wod-strings";
+import { WOD_BASIC, WOD_LARGE, WOD_MEDIUM, WOD_SMALL, formatGem, formatPerk, mediumName, shortName, supremeEffect, supremeName } from "@/data/wod-strings";
 import { WOD_PRESETS } from "@/data/wod-presets";
 import { WheelConfig, encodeWheel } from "@/lib/wheel";
 import WodCanvas, { Pick, Q } from "./WodCanvas";
@@ -21,9 +21,10 @@ import { Voc as ActiveVoc, getActive, setActiveVoc, useActive } from "@/lib/acti
 const VOC_PT: Record<WodVoc, string> = { Knight: "Knight", Paladin: "Paladin", Sorcerer: "Sorcerer", Druid: "Druid", Monk: "Monk" };
 const Q_PT: Record<string, string> = { TL: "Superior esquerdo", TR: "Superior direito", BL: "Inferior esquerdo", BR: "Inferior direito" };
 const STAGE = ["bloqueada", "estágio 1", "estágio 2", "estágio 3"];
-const CAT_PT: Record<number, string> = { 0: "Únicos", 1: "Skill", 2: "Leech", 3: "Augments", 4: "Vessel Resonance", 5: "Resistências" };
+const CAT_PT: Record<number, string> = { 0: "Únicos", 1: "Skill", 2: "Leech", 3: "Augments", 4: "Gem Vessel", 5: "Revelation Mastery", 6: "Outros" };
+const QUALITY = ["Lesser", "Regular", "Greater"];
+const QUALITY_PREFIX = ["Lesser ", "", "Greater "];
 const LESSER_GEMS = ["Hit Points", "Mitigation", "Any Elemental Resistance", "Mana"];
-const ROMAN = ["0", "I", "II", "III"];
 
 interface Slice {
   id: string;
@@ -52,6 +53,7 @@ interface State {
   momentum: number;
   slices: Record<string, Slice>;
   corners: any[];
+  vessels: any[];
   small: { id: number; value: number }[];
   medium: { id: number; value: number; category: number }[];
   gemBasic: { id: number; value: number }[];
@@ -140,6 +142,7 @@ export default function WheelOfDestiny() {
       momentum: P.getVesselsMomentumBonus(),
       slices,
       corners: plain(P.getCornerParameters()),
+      vessels: plain(P.getVesselParameters()),
       small: plain(P.getSmallPerksSummary()),
       medium: plain(P.getMediumPerksSummary()),
       gemBasic: plain(P.getGemsBasicModEffectSummary()),
@@ -297,7 +300,7 @@ export default function WheelOfDestiny() {
     setMsg(null);
     read();
   };
-  const modChange = (pos: number, value: number, q: string) => act((P, M) => P.onModChange(pos, value, M.EQuarter[q]));
+  const modChange = (pos: number, value: number, vessel: number) => act((P) => P.onModChange(pos, value, vessel));
 
   const presets = st ? WOD_PRESETS[st.voc.toLowerCase()] : null;
 
@@ -307,14 +310,15 @@ export default function WheelOfDestiny() {
     const pts: Record<string, number> = {};
     for (const c of st.corners) pts[QUARTERS[c.id]] = c.currentSkillPoints;
     const lvl = (id: number) => (st.medium.find((m) => m.id === id)?.value ?? 0) as 0 | 1 | 2;
-    const SUP_MAP: Record<number, string> = { 5: "rm-tl", 57: "rm-tr", 58: "rm-bl", 56: "rm-br", 54: "base-great-energy-beam", 44: "base-great-death-beam", 48: "base-energy-wave", 50: "base-great-fire-wave", 46: "base-hells-core", 52: "base-rage-of-the-skies", 55: "crit-great-energy-beam", 45: "crit-great-death-beam", 49: "crit-energy-wave", 51: "crit-great-fire-wave", 47: "crit-hells-core", 53: "crit-rage-of-the-skies", 43: "cd-energy-wave", 42: "cd-avatar", 1: "general-crit" };
+    const SUP_MAP: Record<number, string> = { 102: "base-death-echo", 103: "crit-death-echo", 104: "base-lightning", 5: "rm-tl", 57: "rm-tr", 58: "rm-bl", 56: "rm-br", 54: "base-great-energy-beam", 44: "base-great-death-beam", 48: "base-energy-wave", 50: "base-great-fire-wave", 46: "base-hells-core", 52: "base-rage-of-the-skies", 55: "crit-great-energy-beam", 45: "crit-great-death-beam", 49: "crit-energy-wave", 51: "crit-great-fire-wave", 47: "crit-hells-core", 53: "crit-rage-of-the-skies", 43: "cd-energy-wave", 42: "cd-avatar", 1: "general-crit" };
     const w: WheelConfig = {
       level,
       extraPoints: extra,
       points: { tl: pts.TL ?? 0, tr: pts.TR ?? 0, bl: pts.BL ?? 0, br: pts.BR ?? 0 },
       augments: { greatFireWave: lvl(24), energyWave: lvl(25), deathEcho: lvl(36), specialSpells: lvl(26), focusSpells: lvl(27) },
       focusMastery: st.medium.some((m) => m.id === 23),
-      gems: st.corners.filter((c) => c.keySupremeMod >= 0 && SUP_MAP[c.keySupremeMod]).map((c) => ({ supreme: SUP_MAP[c.keySupremeMod], grade: 1 as const })),
+      gems: st.vessels.filter((v) => v.isUnlocked && v.keySupremeMod >= 0 && SUP_MAP[v.keySupremeMod]).map((v) => ({ supreme: SUP_MAP[v.keySupremeMod], grade: 1 as const })),
+      vesselPerks: st.medium.find((m) => m.id === 37)?.value ?? 0,
     };
     return `/simulador?voc=sorcerer&level=${level}&wheel=${encodeWheel(w)}`;
   }, [st, level, extra]);
@@ -326,17 +330,18 @@ export default function WheelOfDestiny() {
   const officialUrl = `https://www.tibia.com/community/?subtopic=wheelofdestinyplanner&code=${st.code}`;
   const cornerOf = (q: Q) => st.corners.find((c) => QUARTERS[c.id] === q);
 
-  const gemEditor = (c: any) => (
+  const gemEditor = (v: any) => (
     <GemEditor
-      key={`${st.voc}-${c.id}`}
-      c={c}
+      key={`${st.voc}-${v.id}`}
+      v={v}
       voc={st.voc.toLowerCase() as WodVocId}
       basic1={st.basic1}
       basic2={st.basic2}
       supremeAvail={st.supremeAvail}
-      modChange={(pos, value) => modChange(pos, value, QUARTERS[c.id])}
+      modChange={(pos, value) => modChange(pos, value, v.id)}
     />
   );
+  const gemOf = (v: any) => (v.keyBasicMod1 >= 0 || v.keySupremeMod >= 0 ? `${QUALITY_PREFIX[v.vesselLevel]}${GEM_ITEM[st.voc.toLowerCase() as WodVocId]} Gem` : null);
 
   /** Conteúdo das caixas Seleção e Informação, como no planner oficial. */
   const detail = (p: Pick, full: boolean) => {
@@ -346,6 +351,7 @@ export default function WheelOfDestiny() {
       if (!s) return null;
       const small = WOD_SMALL[s.smallPerkId];
       const med = WOD_MEDIUM[s.mediumPerkId];
+      const sliceLarge = cornerOf(p.id.slice(1, 3) as Q)?.largePerkId;
       const pct = s.maxSkillPoints ? s.currentSkillPoints / s.maxSkillPoints : 0;
       return (
         <div className="space-y-2">
@@ -374,7 +380,7 @@ export default function WheelOfDestiny() {
               <div className="font-bold">Conviction Perk {s.fillPercent < 1 && <span className="font-normal muted">(fatia cheia)</span>}</div>
               <div>
                 {med[1] === "RomanNumerals" ? "" : `${formatPerk(med[1], s.mediumPerkValue)} `}
-                {med[0]}
+                {mediumName(s.mediumPerkId, sliceLarge)}
               </div>
               {med[2] && (
                 <div className="text-[11px]">
@@ -395,28 +401,32 @@ export default function WheelOfDestiny() {
         </div>
       );
     }
-    const c = cornerOf(p.q);
-    if (!c) return null;
-    if (p.kind === "vessel") {
-      const lp = WOD_LARGE[c.largePerkId];
+    if (p.kind === "gem") {
+      const v = st.vessels.find((x) => x.id === p.id);
+      if (!v) return null;
       return (
         <div className="space-y-1">
-          <div className="font-bold">Revelation Perk</div>
-          <div className={c.level === 0 ? "opacity-60" : ""}>
-            <b>{lp?.[0]}</b> ({STAGE[c.level]})
-            <div>{lp?.[1]}</div>
-            {full && <div className="text-[11px] muted mt-1">{lp?.[2]}</div>}
+          <div className="font-bold">
+            Vaso {v.id + 1} · {QUALITY[v.vesselLevel]}
           </div>
-          <div className="text-[11px]">
-            {c.currentSkillPoints} pontos no domínio {Q_PT[p.q].toLowerCase()}.
-          </div>
+          {full ? gemEditor(v) : <div className="muted">{gemOf(v) ? "Gema encaixada." : "Vaso vazio."}</div>}
         </div>
       );
     }
+    const c = cornerOf(p.q);
+    if (!c) return null;
+    const lp = WOD_LARGE[c.largePerkId];
     return (
       <div className="space-y-1">
-        <div className="font-bold">Gema do vessel · Vessel Resonance {c.vesselLevel ? ROMAN[c.vesselLevel] : "nenhum"}</div>
-        {full ? gemEditor(c) : <div className="muted">{c.hasGem ? "Gema encaixada. Clique no encaixe para trocar." : "Clique no encaixe para escolher a gema."}</div>}
+        <div className="font-bold">Revelation Perk</div>
+        <div className={c.level === 0 ? "opacity-60" : ""}>
+          <b>{lp?.[0]}</b> ({STAGE[c.level]})
+          <div>{lp?.[1]}</div>
+          {full && <div className="text-[11px] muted mt-1">{lp?.[2]}</div>}
+        </div>
+        <div className="text-[11px]">
+          {c.currentSkillPoints} pontos no domínio {Q_PT[p.q].toLowerCase()}.
+        </div>
       </div>
     );
   };
@@ -501,7 +511,7 @@ export default function WheelOfDestiny() {
                   </div>
                 ))}
               </div>
-              {[3, 1, 2, 5, 0, 4].map((cat) => {
+              {[3, 1, 2, 5, 0, 4, 6].map((cat) => {
                 const items = st.medium.filter((m) => m.category === cat);
                 if (!items.length) return null;
                 return (
@@ -511,7 +521,7 @@ export default function WheelOfDestiny() {
                       const info = WOD_MEDIUM[m.id];
                       return (
                         <div key={m.id} className="flex justify-between gap-2" title={info?.[2] ? `I: ${info[2]} · II: ${info[3]}` : info?.[4]}>
-                          <span>{shortName(info?.[0] ?? String(m.id))}</span>
+                          <span>{shortName(mediumName(m.id, (m as { largePerkId?: number }).largePerkId))}</span>
                           <b>{formatPerk(info?.[1] ?? "", m.value)}</b>
                         </div>
                       );
@@ -542,34 +552,42 @@ export default function WheelOfDestiny() {
       </div>
 
       <div className="border border-[#b98a5a] rounded p-3 bg-white/40">
-        <div className="font-bold text-[#3a1a00] mb-2">Gemas nos vessels</div>
-        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-          {st.corners.map((c) => {
-            const q = QUARTERS[c.id];
-            const n = (c.keyBasicMod1 >= 0 ? 1 : 0) + (c.keyBasicMod2 >= 0 ? 1 : 0) + (c.keySupremeMod >= 0 ? 1 : 0);
-            const gemName = n ? `${["Lesser ", "", "Greater "][n - 1]}${GEM_ITEM[st.voc.toLowerCase() as WodVocId]} Gem` : null;
+        <div className="font-bold text-[#3a1a00] mb-1">Gemas nos vasos (Gem Atelier)</div>
+        <p className="text-[11px] mb-2">
+          Desde o Winter Update 2026 são oito vasos: dois lesser, dois regular e quatro greater. Cada perk Gem Vessel cheio na roda abre o próximo vaso, nesta ordem, e dá
+          +1 de dano e cura. A gema entra em qualquer vaso da mesma qualidade, sem depender do domínio. Abertos agora:{" "}
+          <b>
+            {st.vessels.filter((v) => v.isUnlocked).length} de {st.vessels.length}
+          </b>
+          .
+        </p>
+        <div className="grid gap-2 grid-cols-2 sm:grid-cols-4">
+          {st.vessels.map((v) => {
+            const gemName = gemOf(v);
+            const sel = pick?.kind === "gem" && pick.id === v.id;
             return (
-              <div key={q} className="text-[12px] border rounded p-2 bg-white/50" style={{ borderColor: QUARTER_COLOR[q] }}>
-                <div className="font-bold" style={{ color: QUARTER_COLOR[q] }}>
-                  {Q_PT[q]}
+              <div key={v.id} className={`text-[12px] border rounded p-2 ${v.isUnlocked ? "bg-white/60" : "bg-black/10 opacity-70"} ${sel ? "border-[#3a1a00]" : "border-[#b98a5a]"}`}>
+                <div className="flex justify-between gap-1">
+                  <b>Vaso {v.id + 1}</b>
+                  <span className={`text-[10px] ${v.vesselLevel === 2 ? "tag tag-energy" : "muted"}`}>{QUALITY[v.vesselLevel]}</span>
                 </div>
-                <div className="muted text-[11px]">Vessel Resonance {c.vesselLevel ? ROMAN[c.vesselLevel] : "nenhum"}</div>
-                <div className="flex items-center gap-1 my-1 min-h-[34px]">
+                <div className="muted text-[10px]">{v.isUnlocked ? "aberto" : "fechado"}</div>
+                <div className="flex items-center gap-1 my-1 min-h-[34px] flex-wrap">
                   {gemName ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={wikiImage(gemName)} alt={gemName} title={gemName} width={32} height={32} style={{ imageRendering: "pixelated" }} />
                   ) : (
                     <span className="muted text-[11px]">sem gema</span>
                   )}
-                  {c.keyBasicMod1 >= 0 && <WodIcon sheet="basic" index={c.keyBasicMod1} size={26} />}
-                  {c.keyBasicMod2 >= 0 && <WodIcon sheet="basic" index={c.keyBasicMod2} size={26} />}
-                  {c.keySupremeMod >= 0 && <WodIcon sheet="supreme" index={c.keySupremeMod} size={26} title={supremeName(c.keySupremeMod)} />}
+                  {v.keyBasicMod1 >= 0 && <WodIcon sheet="basic" index={v.keyBasicMod1} size={24} />}
+                  {v.keyBasicMod2 >= 0 && <WodIcon sheet="basic" index={v.keyBasicMod2} size={24} />}
+                  {v.keySupremeMod >= 0 && <WodIcon sheet="supreme" index={v.keySupremeMod} size={24} title={supremeName(v.keySupremeMod)} />}
                 </div>
                 <button
                   type="button"
                   className="tc-btn !py-0.5"
                   onClick={() => {
-                    setPick({ kind: "socket", q: q as Q });
+                    setPick({ kind: "gem", id: v.id });
                     document.getElementById("wod-selecao")?.scrollIntoView({ behavior: "smooth", block: "center" });
                   }}
                 >
@@ -634,7 +652,10 @@ export default function WheelOfDestiny() {
                 </button>
               ))}
           </div>
-          <p className="muted text-[10px] mt-2">Builds do TibiaPal (tibiapal.com/wheels), consulta em 26/09/2026. &quot;1x Gem&quot; nas descrições indica onde encaixar gema; confira as gemas nos vessels.</p>
+          <p className="muted text-[10px] mt-2">
+            Builds do TibiaPal (tibiapal.com/wheels), consulta em 26/09/2026, antes do Winter Update 2026. O update mexeu nos domínios da roda (trocou o Vessel Resonance por
+            Gem Vessel e Revelation Mastery), então o código abre com o aviso de configuração antiga: confira as fatias e encaixe as gemas nos vasos.
+          </p>
         </div>
       )}
 

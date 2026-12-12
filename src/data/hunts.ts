@@ -2,6 +2,7 @@
 import { EXTRA_HUNTS } from "./hunts-extra";
 import { HIGH_HUNTS } from "./hunts-high";
 import { HIGH_HUNTS_2 } from "./hunts-high2";
+import { HIGH_HUNTS_3 } from "./hunts-high3";
 
 export interface Creature {
   name: string;
@@ -102,4 +103,4 @@ const BASE_HUNTS: Hunt[] = [
   },
 ];
 
-export const HUNTS: Hunt[] = [...BASE_HUNTS, ...EXTRA_HUNTS, ...HIGH_HUNTS, ...HIGH_HUNTS_2];
+export const HUNTS: Hunt[] = [...BASE_HUNTS, ...EXTRA_HUNTS, ...HIGH_HUNTS, ...HIGH_HUNTS_2, ...HIGH_HUNTS_3];

@@ -6,6 +6,10 @@ export interface NewsEntry {
 }
 
 export const TICKER: { date: string; text: string; href?: string }[] = [
+  { date: "2026-12-12", text: "Winter Update 2026: roda com oito vasos de gema, Gem Vessel, Revelation Mastery e os supremos de cadeia.", href: "/planejador/wheel" },
+  { date: "2026-12-12", text: "Hunts novas: Onyx Massif, Darkfire Gorge e Red Gullet, com as creatures Omega no bestiário.", href: "/hunts" },
+  { date: "2026-12-12", text: "Equipamento novo: Corrupted Moonsilver (level 700), ratbooks e rat quivers no montador de set.", href: "/simulador/set" },
+  { date: "2026-12-12", text: "Fichas de Jaded Roots e Darklight Core com as fraquezas novas a energia e fogo, e catalisadores de proficiência com as regras novas.", href: "/hunts" },
   { date: "2026-10-22", text: "Fusão de mundos feita hoje: os mundos fundidos já estão no ar, com world board e trade board. Mundos novos (Quirina, Nebulera e Farsabra, só premium no começo) previstos para 28/10.", href: "/tibia/calendario" },
   { date: "2026-10-20", text: "Patch de 20/10: Asuras dão mais XP (True Dawnfire 8.100, True Midnight 8.200, True Feverbloom 8.600) e 10 a 14% menos gold; Norcferatu Dungeons perdem XP (Orclops 8.820, Dworc 7.680, Gloom Maw 7.550); bulltaurs 10% menos gold; Devoted radiants duram 2 horas.", href: "/hunts?h=norcferatu" },
   { date: "2026-10-20", text: "Overpower e Overflux não são mais afetados pela Aura of Exposed Weakness; os outros charms entram na stance no primeiro hit. Teste do Winter Update: backup dos chars em 27/10, 10:00 CET.", href: "/ferramentas/charms" },
@@ -55,6 +59,16 @@ export const TICKER: { date: string; text: string; href?: string }[] = [
 ];
 
 export const NEWS: NewsEntry[] = [
+  {
+    date: "2026-12-12",
+    title: "Atualizado para o Winter Update 2026",
+    body: [
+      "A Wheel of Destiny segue o planner oficial depois do update: o Vessel Resonance saiu, cada domínio ganhou dois perks Gem Vessel (+1 de dano e cura, e abrem os vasos) e um Revelation Mastery de 125 pontos. São oito vasos de gema (dois lesser, dois regular, quatro greater) e a gema não depende mais do domínio.",
+      "Entraram os supremos de cadeia (Lightning, Divine Dazzle e Chivalrous Challenge), que somam alvos e alcance, e a roda mostra todos os supremos de cada vocação. Os valores dos supremos de Great Energy Beam, Great Death Beam, Hell's Core e de várias magias de knight, paladin e monk mudaram e já entram no simulador.",
+      "Também entraram as áreas de Banner's Return (Onyx Massif, Darkfire Gorge e Red Gullet), o equipamento Corrupted Moonsilver e as regras novas de catalisador de proficiência.",
+    ],
+    href: "/planejador/wheel",
+  },
   {
     date: "2026-09-27",
     title: "Mapa, respawn e rotas dos jogadores",

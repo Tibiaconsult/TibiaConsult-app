@@ -170,7 +170,7 @@ export function recommendedSet(): SetChoice {
       { kind: "lichshroud", level: 3 },
     ],
   };
-  s.legs = { item: "Soulshanks", tier: 0, imbues: [] };
+  s.legs = { item: "Corrupted Moonsilver Flamestrider", tier: 0, imbues: [] };
   s.boots = { item: "Sanguine Boots", tier: 0, imbues: [{ kind: "swiftness", level: 3 }] };
   s.spellbook = { item: "Arcanomancer Folio", tier: 0, imbues: [{ kind: "dragonhide", level: 3 }] };
   s.ring = { item: "Charged Arcanomancer Sigil", tier: 0, imbues: [] };
